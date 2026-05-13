@@ -1,0 +1,267 @@
+    /* === Общие настройки === */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    .page {
+      background-color:var(--page-background-color);
+    }
+
+    /* === Светлая тема по умолчанию === */
+    :root {
+      --page-background-color: #e0e0e0;
+      --bg-color: #ffffff;
+      --text-color: #222222;
+      --text-secondary: #666;
+      --header-bg: #f8f9fa;
+      --aside-bg: #f1f3f5;
+      --content-bg: #ffffff; 
+      --border: #dee2e6;
+      --accent: #0d6efd;
+      --footer-bg: #e9ecef;
+      --panel-bg: #f8f9fa;
+      --input-bg: #ffffff;
+    }
+
+    /* === Тёмная тема === */
+    #theme-switch:checked ~ * {
+      --page-background-color: #23223a;
+      --bg-color: #121212;
+      --text-color: #e0e0e0;
+      --text-secondary: #aaa;
+      --header-bg: #1e1e1e;
+      --aside-bg: #1e1e2e;
+      --content-bg: #1e1e2e;
+      --border: #333;
+      --accent: #4dabf7;
+      --footer-bg: #121212;
+      --panel-bg: #252535;
+      --input-bg: #2a2a3a;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* === Переключатель темы === */
+    #theme-switch {
+      display: none;
+    }
+
+    .theme-toggle {
+      display: inline-block;
+      padding: 6px 12px;
+      background: var(--aside-bg);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      user-select: none;
+      color: var(--text-color);
+    }
+
+    /* === Шапка === */
+    header {
+      background-color: var(--header-bg);
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: var(--text-color);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* === Основная сетка === */
+    main {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2rem;
+      padding: 2rem;
+      flex-grow: 1;
+    }
+
+    /* === Блок фильтров === */
+    aside {
+      background-color: var(--aside-bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+    }
+
+    aside h2 {
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--text-color);
+    }
+
+    .filters label {
+      display: block;
+      margin: 0.8rem 0 0.3rem;
+      font-weight: bold;
+      color: var(--text-color);
+    }
+
+    .filters input,
+    .filters select {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--input-bg);
+      color: var(--text-color);
+      font-size: 0.9rem;
+    }
+
+    .date-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .date-input-wrapper input {
+      flex: 1;
+      padding-right: 2.5rem;
+    }
+
+    .date-input-wrapper::after {
+      content: "📅";
+      position: absolute;
+      right: 0.8rem;
+      pointer-events: none;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      padding: 0.3rem 0.8rem;
+      background: var(--panel-bg);
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: var(--text-color);
+      cursor: pointer;
+    }
+
+    .tag:hover {
+      background: var(--border);
+    }
+
+    /* === События === */
+    .events-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    article {
+      background: var(--content-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .event-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--text-color);
+    }
+
+    .event-meta {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .event-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 0.9rem;
+      color: var(--text-color);
+    }
+
+    .btn-details {
+      padding: 0.4rem 0.8rem;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .btn-details:hover {
+      opacity: 0.9;
+    }
+
+    /* === Подвал === */
+    footer {
+      padding: 1.2rem 2rem;
+      background-color: var(--footer-bg);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+    }
+
+    footer p:hover {
+      color: var(--accent);
+    }
+
+    /* === Адаптивность === */
+    @media (max-width: 768px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+    }
+  

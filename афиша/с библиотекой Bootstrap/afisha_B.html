@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="afisha_B_disayn.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Bundle JS (jsDelivr CDN) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Единственный переключатель темы -->
+    <input type="checkbox" id="theme-switch">
+    
+    <div class="page">
+    <!-- Шапка -->
+    <header>
+      <div class="logo">Город</div>
+      <nav class="navbar navbar-expand">
+        <ul class="navbar-nav flex-row gap-3">
+          <li class="nav-item"><a class="nav-link" href="#">События</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Места</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Билеты</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">О нас</a></li>
+          <li class="nav-item"><label for="theme-switch" class="theme-toggle">Тёмная тема</label></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+      <!-- Блок фильтров -->
+      <aside>
+        <h2 class="h5">Фильтры</h2>
+        <div class="filters">
+          <div class="mb-3">
+            <label for="date" class="form-label">Дата</label>
+            <div class="date-input-wrapper">
+              <input type="text" class="form-control" id="date" placeholder="дд.мм.гггг">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="category" class="form-label">Категория</label>
+            <select class="form-select" id="category">
+              <option>Все</option>
+              <option>Концерты</option>
+              <option>Театр</option>
+              <option>Выставки</option>
+              <option>Фестивали</option>
+            </select>
+          </div>
+
+          <!-- Блок тегов -->
+          <div class="tags">
+            <span class="tag">#бесплатно</span>
+            <span class="tag">#семья</span>
+            <span class="tag">#вечером</span>
+            <span class="tag">#дети</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- События -->
+      <section class="events-section">
+        <div class="card">
+          <div class="card-body">
+            <div class="event-header">
+              <div>
+                <h3 class="card-title event-title">Джаз в парке</h3>
+                <div class="event-meta">Суббота, 19:00 — Центральный парк</div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="price">Бесплатно</span>
+              <a href="#" class="btn btn-primary">Подробнее</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="event-header">
+              <div>
+                <h3 class="card-title event-title">Театр: «Гроза»</h3>
+                <div class="event-meta">Воскресенье, 18:00 — Городской театр</div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="price">От 500 ₽</span>
+              <a href="#" class="btn btn-primary">Подробнее</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="event-header">
+              <div>
+                <h3 class="card-title event-title">Музей камней: Экспозиция „Древние скалы“</h3>
+                <div class="event-meta">Пн–Пт, 10:00–18:00 — Музей природы</div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="price">Бесплатно</span>
+              <a href="#" class="btn btn-primary">Подробнее</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+      <p>© 2025 Афиша города</p>
+    </footer>
+  </div>
+</body>
+</html>
+

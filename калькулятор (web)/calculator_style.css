@@ -1,0 +1,138 @@
+        /* Сброс стандартных отступов и настройка базовых стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Центрирование калькулятора на странице с градиентным фоном */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        /* Стили для основного контейнера калькулятора */
+        .calculator {
+            background: #2c3e50;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        
+        /* Стили для дисплея калькулятора */
+        .display {
+            background: #34495e;
+            color: white;
+            padding: 25px;
+            text-align: right;
+            font-size: 24px;
+            border-bottom: 2px solid #3d566e;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* Стили для текущего ввода (основное число) */
+        .current-input {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        /* Сетка для кнопок калькулятора */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: #3d566e;
+        }
+        
+        /* Базовые стили для всех кнопок */
+        button {
+            background: #2c3e50;
+            border: none;
+            color: white;
+            padding: 20px 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+        
+        /* Эффекты при наведении и нажатии на кнопки */
+        button:hover {
+            background: #34495e;
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        /* Стили для операторов (+, -, *, /) */
+        .operator {
+            background: #3498db;
+        }
+        
+        .operator:hover {
+            background: #2980b9;
+        }
+        
+        /* Стили для кнопки '=' */
+        .equals {
+            background: #e74c3c;
+        }
+        
+        .equals:hover {
+            background: #c0392b;
+        }
+        
+        /* Стили для кнопок очистки (C, backspace) */
+        .clear {
+            background: #e67e22;
+        }
+        
+        .clear:hover {
+            background: #d35400;
+        }
+        
+        /* Стили для кнопок конвертации систем счисления */
+        .convert {
+            background: #9b59b6;
+        }
+        
+        .convert:hover {
+            background: #8e44ad;
+        }
+        
+        /* Стили для кнопки '0' (занимает 2 колонки) */
+        .zero {
+            grid-column: span 2;
+        }
+        
+        /* Стили для десятичной точки */
+        .decimal {
+            grid-column: span 1;
+        }
+        
+        /* Сообщение для случаев, когда JavaScript отключен */
+        .no-js-message {
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            max-width: 500px;
+        }
+    

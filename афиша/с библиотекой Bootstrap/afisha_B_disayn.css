@@ -1,0 +1,268 @@
+    /* === Общие настройки === */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    .page {
+      background-color:var(--page-background-color);
+    }
+
+    /* === Светлая тема по умолчанию === */
+    :root {
+      --page-background-color: #e0e0e0;
+      --bg-color: #ffffff;
+      --text-color: #222222;
+      --text-secondary: #666;
+      --header-bg: #f8f9fa;
+      --aside-bg: #f1f3f5;
+      --content-bg: #ffffff; 
+      --border: #dee2e6;
+      --accent: #0d6efd;
+      --footer-bg: #e9ecef;
+      --panel-bg: #f8f9fa;
+      --input-bg: #ffffff;
+    }
+
+    /* === Тёмная тема === */
+    #theme-switch:checked ~ * {
+      --page-background-color: #23223a;
+      --bg-color: #121212;
+      --text-color: #e0e0e0;
+      --text-secondary: #aaa;
+      --header-bg: #1e1e1e;
+      --aside-bg: #1e1e2e;
+      --content-bg: #1e1e2e;
+      --border: #333;
+      --accent: #4dabf7;
+      --footer-bg: #121212;
+      --panel-bg: #252535;
+      --input-bg: #2a2a3a;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color) !important;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+
+    /* === Переключатель темы === */
+    #theme-switch {
+      display: none;
+    }
+
+    .theme-toggle {
+      display: inline-block;
+      padding: 6px 12px;
+      background: var(--aside-bg);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      user-select: none;
+      color: var(--text-color) !important;
+    }
+
+    /* === Шапка === */
+    header {
+      background-color: var(--header-bg);
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: var(--text-color) !important;
+    }
+
+    .nav-link {
+      color: var(--text-color) !important;
+      transition: color 0.2s;
+    }
+    .nav-link:hover {
+      color: var(--accent) !important;
+    }
+
+    /* === Основная сетка === */
+    main {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2rem;
+      padding: 2rem;
+      flex-grow: 1;
+    }
+
+
+    /* === Блок фильтров === */
+    aside {
+      background-color: var(--aside-bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+    }
+
+    aside h2 {
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--text-color) !important;
+    }
+
+    .form-label {
+      background-color: var(--input-bg) !important;
+      color: var(--text-color) !important;
+    }
+
+    .form-select {
+      background-color: var(--input-bg) !important;
+      color: var(--text-color) !important;
+    }
+
+    /* .form-control { */
+      /* color: var(--text-color) !important; */
+    /* } */
+
+    .date-input-wrapper input::placeholder {
+      color: var(--text-secondary) !important;
+    }
+
+    .date-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .date-input-wrapper input {
+      flex: 1;
+      padding-right: 2.5rem;
+      background-color: var(--input-bg) !important;
+      color: var(--text-color) !important;
+      /* border: 1px solid var(--border); */
+    }
+
+    .date-input-wrapper::after {
+      content: "📅";
+      position: absolute;
+      right: 0.8rem;
+      pointer-events: none;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      padding: 0.3rem 0.8rem;
+      background: var(--panel-bg);
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: var(--text-color) !important;
+      cursor: pointer;
+    }
+
+    .tag:hover {
+      background: var(--border);
+      color: var(--text-color) !important;
+    }
+
+    /* === События === */
+    .events-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .event-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--text-color) !important;
+    }
+
+    .event-meta {
+      font-size: 0.9rem;
+      color: var(--text-secondary) !important;
+    }
+
+    .event-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 0.9rem;
+      color: var(--text-color) !important;
+    }
+
+    /* === Подвал === */
+    footer {
+      padding: 1.2rem 2rem;
+      background-color: var(--footer-bg);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-secondary) !important;
+      border-top: 1px solid var(--border);
+    }
+
+    footer p:hover {
+      color: var(--accent) !important;
+    }
+
+    /* === Адаптивность === */
+    @media (max-width: 768px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+    }
+
+    /* === Кнопки Bootstrap === */
+    .btn-primary {
+      background-color: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: white !important;
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    /* === Карточки событий — тематизация === */
+    .card {
+      background-color: var(--content-bg) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text-color) !important;
+    }
+
+    .card-title {
+      color: var(--text-color) !important;
+    }
+
+    .card-body {
+      color: var(--text-color) !important;
+    }

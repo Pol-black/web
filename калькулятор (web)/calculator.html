@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="calculator_style.css">
+    <title>Калькулятор с системами счисления</title>
+</head>
+<body>
+    <div class="no-js-message">Включите в браузере Javascript для работы калькулятора</div>
+
+    <script>
+        document.querySelector('.no-js-message').remove();
+        
+        // Основной контейнер калькулятора
+        const calculator = document.createElement('div');
+        calculator.className = 'calculator';
+        
+        // Контейнер для дисплея
+        const display = document.createElement('div');
+        display.className = 'display';
+        
+        // Элемент для отображения выражения
+        const expression = document.createElement('div');
+        expression.className = 'expression';
+        expression.id = 'expression';
+        
+        // Элемент для отображения текущего ввода/результата
+        const currentInput = document.createElement('div');
+        currentInput.className = 'current-input';
+        currentInput.id = 'currentInput';
+        currentInput.textContent = '0'; // Начальное значение
+        
+        // Дисплей
+        display.appendChild(expression);
+        display.appendChild(currentInput);
+        
+        // Контейнер для кнопок
+        const buttons = document.createElement('div');
+        buttons.className = 'buttons';
+        buttons.id = 'buttons';
+        
+        // Калькулятор
+        calculator.appendChild(display);
+        calculator.appendChild(buttons);
+        document.body.appendChild(calculator);
+        
+        // Логика калькулятора
+        class Calculator {
+            constructor() {
+                // Инициализация состояния калькулятора
+                this.currentInput = '0';        
+                this.expression = '';          
+                this.resetOnNextInput = false;  
+                this.lastResult = null;         
+                
+                // Инициализация элементов DOM и создание интерфейса
+                this.initializeDisplay();
+                this.createButtons();
+                this.bindEvents();
+            }
+            
+            // Инициализация ссылок на DOM-элементы
+            initializeDisplay() {
+                this.displayElement = document.getElementById('currentInput');
+                this.expressionElement = document.getElementById('expression');
+                this.buttonsContainer = document.getElementById('buttons');
+            }
+            
+            // Кнопки калькулятора
+            createButtons() {
+                const buttonsConfig = [
+                    { label: 'C', action: 'clear', class: 'clear' },
+                    { label: '←', action: 'backspace', class: 'clear' },
+                    { label: '÷', action: '/', class: 'operator' },
+                    { label: '×', action: '*', class: 'operator' },
+                    { label: '7', action: '7', class: 'digit' },
+                    { label: '8', action: '8', class: 'digit' },
+                    { label: '9', action: '9', class: 'digit' },
+                    { label: '-', action: '-', class: 'operator' },
+                    { label: '4', action: '4', class: 'digit' },
+                    { label: '5', action: '5', class: 'digit' },
+                    { label: '6', action: '6', class: 'digit' },
+                    { label: '+', action: '+', class: 'operator' },
+                    { label: '1', action: '1', class: 'digit' },
+                    { label: '2', action: '2', class: 'digit' },
+                    { label: '3', action: '3', class: 'digit' },
+                    { label: '(', action: '(', class: 'digit' },
+                    { label: '0', action: '0', class: 'digit zero' },
+                    { label: '.', action: '.', class: 'digit decimal' },
+                    { label: ')', action: ')', class: 'digit' },
+                    { label: '=', action: 'equals', class: 'equals' },
+                    { label: '10→2', action: 'toBinary', class: 'convert' },
+                    { label: '2→10', action: 'toDecimal', class: 'convert' }
+                ];
+                
+                // Создание кнопки
+                buttonsConfig.forEach(btnConfig => {
+                    const button = document.createElement('button');
+                    button.textContent = btnConfig.label;
+                    button.dataset.action = btnConfig.action;
+                    button.className = btnConfig.class;
+                    this.buttonsContainer.appendChild(button);
+                });
+            }
+            
+            // Привязка событий к кнопкам
+            bindEvents() {
+                // Клик по кнопкам
+                this.buttonsContainer.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'BUTTON') {
+                        const action = e.target.dataset.action;
+                        this.handleButtonClick(action);
+                    }
+                });
+                
+                // Нажатия клавиш клавиатуры
+                document.addEventListener('keydown', (e) => {
+                    this.handleKeyPress(e);
+                });
+            }
+            
+            // Обработка кликов по кнопкам
+            handleButtonClick(action) {
+                switch (action) {
+                    case 'clear':
+                        this.clear();
+                        break;
+                    case 'backspace':
+                        this.backspace();
+                        break;
+                    case 'equals':
+                        this.calculate();
+                        break;
+                    case 'toBinary':
+                        this.convertToBinary();
+                        break;
+                    case 'toDecimal':
+                        this.convertToDecimal();
+                        break;
+                    default:
+                        this.appendInput(action);
+                }
+            }
+            
+            // Обработка нажатий клавиш клавиатуры
+            handleKeyPress(e) {
+                const key = e.key;
+                if (key >= '0' && key <= '9') {
+                    this.appendInput(key);
+                } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+                    const operators = { '+': '+', '-': '-', '*': '*', '/': '/' };
+                    this.appendInput(operators[key]);
+                } else if (key === '.') {
+                    this.appendInput('.');
+                } else if (key === '(' || key === ')') {
+                    this.appendInput(key);
+                } else if (key === 'Enter' || key === '=') {
+                    this.calculate();
+                } else if (key === 'Escape' || key === 'c' || key === 'C') {
+                    this.clear();
+                } else if (key === 'Backspace') {
+                    this.backspace();
+                }
+            }
+            
+            // Очистка калькулятора
+            clear() {
+                this.currentInput = '0';
+                this.expression = '';
+                this.resetOnNextInput = false;
+                this.lastResult = null;
+                this.updateDisplay();
+            }
+            
+            // Удаление последнего символа
+            backspace() {
+                if (this.currentInput.length === 1 || this.resetOnNextInput) {
+                    this.currentInput = '0';
+                    this.resetOnNextInput = false;
+                } else {
+                    this.currentInput = this.currentInput.slice(0, -1);
+                }
+                this.updateDisplay();
+            }
+            
+            // Добавление символа к текущему вводу
+            appendInput(value) {
+                // Если предыдущая операция завершилась, сбрасываем ввод
+                if (this.resetOnNextInput) {
+                    this.currentInput = '0';
+                    this.resetOnNextInput = false;
+                }
+                
+                // Обработка ввода: не добавляем ведущий ноль (кроме десятичной точки)
+                if (this.currentInput === '0' && value !== '.') {
+                    this.currentInput = value;
+                } else {
+                    // Предотвращаем ввод нескольких десятичных точек в одном числе
+                    if (value === '.') {
+                        const parts = this.currentInput.split(/[\+\-\*\/\(\)]/);
+                        const lastPart = parts[parts.length - 1];
+                        if (lastPart.includes('.')) {
+                            return;
+                        }
+                    }
+                    this.currentInput += value;
+                }
+                this.updateDisplay();
+            }
+            
+            // Вычисление математического выражения
+            calculate() {
+                try {
+                    let expr = this.currentInput;
+                    
+                    // Заменяем символы × и ÷ на * и / для корректной оценки
+                    expr = expr.replace(/×/g, '*').replace(/÷/g, '/');
+                    
+                    // Проверяем корректность выражения (баланс скобок)
+                    if (!this.isValidExpression(expr)) {
+                        throw new Error('Неверное выражение');
+                    }
+                    
+                    // Используем new Function для безопасной оценки выражения
+                    const func = new Function('return ' + expr);
+                    const result = func();
+                    
+                    // Проверка на конечный результат
+                    if (!isFinite(result)) {
+                        throw new Error('Ошибка вычисления');
+                    }
+                    
+                    // Обновляем состояние калькулятора
+                    this.expression = this.currentInput + ' =';
+                    this.currentInput = this.formatResult(result);
+                    this.lastResult = result;
+                    this.resetOnNextInput = true;
+                } catch (error) {
+                    this.currentInput = 'Ошибка';
+                    this.expression = '';
+                    this.resetOnNextInput = true;
+                }
+                this.updateDisplay();
+            }
+            
+            // Проверка корректности выражения (баланс скобок)
+            isValidExpression(expr) {
+                let count = 0;
+                for (let char of expr) {
+                    if (char === '(') count++;
+                    if (char === ')') count--;
+                    if (count < 0) return false;
+                }
+                return count === 0;
+            }
+            
+            // Форматирование результата для отображения
+            formatResult(result) {
+                // Очень маленькие числа округляем до нуля
+                if (Math.abs(result) < 1e-10) return '0';
+                
+                // Избегаем экспоненциальной нотации для разумных чисел
+                const str = result.toString();
+                if (str.includes('e')) {
+                    return result.toFixed(10).replace(/\.?0+$/, '');
+                }
+                
+                // Удаляем незначащие нули после десятичной точки
+                if (str.includes('.')) {
+                    return str.replace(/\.?0+$/, '');
+                }
+                
+                return str;
+            }
+            
+            // Конвертация из десятичной в двоичную систему
+            convertToBinary() {
+                try {
+                    let num;
+                    if (this.currentInput === 'Ошибка') {
+                        return;
+                    }
+                    
+                    // Используем последний результат, если он есть
+                    if (this.lastResult !== null && this.resetOnNextInput) {
+                        num = this.lastResult;
+                    } else {
+                        num = parseFloat(this.currentInput);
+                    }
+                    
+                    if (isNaN(num)) {
+                        throw new Error('Неверное число');
+                    }
+                    
+                    // Проверка: только целые неотрицательные числа
+                    if (num < 0 || !Number.isInteger(num)) {
+                        throw new Error('Только целые неотрицательные числа');
+                    }
+                    
+                    // Конвертация и обновление состояния
+                    const binary = num.toString(2);
+                    this.expression = this.currentInput + ' → 2';
+                    this.currentInput = binary;
+                    this.resetOnNextInput = true;
+                } catch (error) {
+                    this.currentInput = 'Ошибка';
+                    this.expression = '';
+                    this.resetOnNextInput = true;
+                }
+                this.updateDisplay();
+            }
+            
+            // Конвертация из двоичной в десятичную систему
+            convertToDecimal() {
+                try {
+                    let binaryStr;
+                    if (this.currentInput === 'Ошибка') {
+                        return;
+                    }
+                    
+                    // Получаем строку для конвертации
+                    if (this.lastResult !== null && this.resetOnNextInput) {
+                        binaryStr = this.currentInput;
+                    } else {
+                        binaryStr = this.currentInput;
+                    }
+                    
+                    // Проверка: только двоичные цифры (0 и 1)
+                    if (!/^[01]+$/.test(binaryStr)) {
+                        throw new Error('Только двоичные цифры');
+                    }
+                    
+                    // Конвертация и обновление состояния
+                    const decimal = parseInt(binaryStr, 2);
+                    this.expression = this.currentInput + ' → 10';
+                    this.currentInput = decimal.toString();
+                    this.resetOnNextInput = true;
+                } catch (error) {
+                    this.currentInput = 'Ошибка';
+                    this.expression = '';
+                    this.resetOnNextInput = true;
+                }
+                this.updateDisplay();
+            }
+            
+            // Обновление отображения на экране
+            updateDisplay() {
+                this.displayElement.textContent = this.currentInput;
+                this.expressionElement.textContent = this.expression;
+            }
+        }
+        
+        // Создаем и инициализируем калькулятор
+        new Calculator();
+    </script>
+</body>
+</html>
+

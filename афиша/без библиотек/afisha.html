@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="afisha_disayn.css">  
+</head>
+<body>
+  <!-- Единственный переключатель темы -->
+  <input type="checkbox" id="theme-switch">
+
+  <div class="page">
+    <!-- Шапка -->
+    <header>
+      <div class="logo">Город</div>
+      <nav>
+        <ul>
+          <li><a href="#">События</a></li>
+          <li><a href="#">Места</a></li>
+          <li><a href="#">Билеты</a></li>
+          <li><a href="#">О нас</a></li>
+          <li><label for="theme-switch" class="theme-toggle">Тёмная тема</label></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+      <!-- Блок фильтров -->
+      <aside>
+        <h2>Фильтры</h2>
+        <div class="filters">
+          <label for="date">Дата</label>
+          <div class="date-input-wrapper">
+            <input type="text" id="date" placeholder="дд.мм.гггг">
+          </div>
+
+          <label for="category">Категория</label>
+          <select id="category">
+            <option>Все</option>
+            <option>Концерты</option>
+            <option>Театр</option>
+            <option>Выставки</option>
+            <option>Фестивали</option>
+          </select>
+
+          <!-- Блок тегов -->
+          <div class="tags">
+            <span class="tag">#бесплатно</span>
+            <span class="tag">#семья</span>
+            <span class="tag">#вечером</span>
+            <span class="tag">#дети</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- События -->
+      <section class="events-section">
+        <article>
+          <div class="event-header">
+            <div>
+              <h3 class="event-title">Джаз в парке</h3>
+              <div class="event-meta">Суббота, 19:00 — Центральный парк</div>
+            </div>
+          </div>
+          <div class="event-footer">
+            <span class="price">Бесплатно</span>
+            <a href="#" class="btn-details">Подробнее</a>
+          </div>
+        </article>
+
+        <article>
+          <div class="event-header">
+            <div>
+              <h3 class="event-title">Театр: «Гроза»</h3>
+              <div class="event-meta">Воскресенье, 18:00 — Городской театр</div>
+            </div>
+          </div>
+          <div class="event-footer">
+            <span class="price">От 500 ₽</span>
+            <a href="#" class="btn-details">Подробнее</a>
+          </div>
+        </article>
+
+        <article>
+          <div class="event-header">
+            <div>
+              <h3 class="event-title">Музей камней: Экспозиция „Древние скалы“</h3>
+              <div class="event-meta">Пн–Пт, 10:00–18:00 — Музей природы</div>
+            </div>
+          </div>
+          <div class="event-footer">
+            <span class="price">Бесплатно</span>
+            <a href="#" class="btn-details">Подробнее</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+      <p>© 2025 Афиша города</p>
+    </footer>
+  </div>
+</body>
+</html>

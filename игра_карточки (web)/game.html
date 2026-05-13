@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="game_style.css">
+  <title>Игра "Найди пару"</title>
+</head>
+<body>
+  <h1>Игра "Найди пару"</h1>
+
+  <div class="stats">
+    <div>Ходы: <span id="moves">0</span></div>
+    <div>Время: <span id="time">0</span> сек</div>
+  </div>
+
+  <div class="game-board" id="game-board"></div>
+
+  <button id="restart">Перезапустить игру</button>
+
+  <script>
+    // Эмоции как символы для карточек (8 пар = 16 карточек)
+    const emojis = ['🦈', '🪳', '🎰', '🤖', '🎮', '🦑', '👾', '👽'];
+    let cards = [];
+    let flippedCards = [];
+    let matchedCount = 0;
+    let moves = 0;
+    let timer = null;
+    let seconds = 0;
+
+    const gameBoard = document.getElementById('game-board');
+    const movesElement = document.getElementById('moves');
+    const timeElement = document.getElementById('time');
+    const restartButton = document.getElementById('restart');
+
+    // Инициализация игры
+    function initGame() {
+      // Сброс состояния
+      cards = [];
+      flippedCards = [];
+      matchedCount = 0;
+      moves = 0;
+      seconds = 0;
+      movesElement.textContent = moves;
+      timeElement.textContent = seconds;
+
+      // Очистка игрового поля
+      gameBoard.innerHTML = '';
+
+      // Создание пар и перемешивание
+      const symbols = [...emojis, ...emojis];
+      shuffle(symbols);
+
+      // Создание карточек
+      symbols.forEach((symbol, index) => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.dataset.symbol = symbol;
+        card.dataset.index = index;
+
+        card.innerHTML = `
+          <div class="card-inner">
+            <div class="card-front">?</div>
+            <div class="card-back">${symbol}</div>
+          </div>
+        `;
+
+        card.addEventListener('click', flipCard);
+        gameBoard.appendChild(card);
+        cards.push(card);
+      });
+
+      // Запуск таймера
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => {
+        seconds++;
+        timeElement.textContent = seconds;
+      }, 1000);
+    }
+
+    // Перемешивание массива 
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    // Переворот карточки
+    function flipCard() {
+      if (flippedCards.length >= 2 || this.classList.contains('flipped')) {
+        return;
+      }
+
+      this.classList.add('flipped');
+      flippedCards.push(this);
+
+      if (flippedCards.length === 2) {
+        moves++;
+        movesElement.textContent = moves;
+
+        const [card1, card2] = flippedCards;
+        const symbol1 = card1.dataset.symbol;
+        const symbol2 = card2.dataset.symbol;
+
+        if (symbol1 === symbol2) {
+          // Совпадение
+          matchedCount++;
+          flippedCards = [];
+
+          if (matchedCount === emojis.length) {
+            // Победа
+            clearInterval(timer);
+            setTimeout(() => {
+              alert(`Поздравляем! Вы выиграли за ${moves} ходов и ${seconds} секунд!`);
+            }, 500);
+          }
+        } else {
+          // Нет совпадения – перевернуть обратно через задержку
+          setTimeout(() => {
+            card1.classList.remove('flipped');
+            card2.classList.remove('flipped');
+            flippedCards = [];
+          }, 1000);
+        }
+      }
+    }
+
+    // Обработчик кнопки перезапуска
+    restartButton.addEventListener('click', initGame);
+
+    // Запуск игры
+    initGame();
+  </script>
+</body>
+</html>
+
